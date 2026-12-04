@@ -9,8 +9,7 @@
     <meta name="description" content="{{description}}">
     <meta name="author" content="Pedro Caio Feitosa Teles">
     <link rel="canonical" href="{{url}}">
-    <meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0d0915" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f3f4f6">
     <meta property="og:title" content="{{title}}">
     <meta property="og:description" content="{{description}}">
     <meta property="og:type" content="{{ogType}}">
@@ -42,8 +41,7 @@
         (function () {
             var saved = null;
             try { saved = localStorage.getItem('theme'); } catch (e) {}
-            var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (saved) document.documentElement.setAttribute('data-tema', dark ? 'escuro' : 'claro');
+            document.documentElement.setAttribute('data-tema', saved === 'dark' ? 'escuro' : 'claro');
         })();
     </script>
     <div id="root" {{rootAttrs}}>{{app}}</div>

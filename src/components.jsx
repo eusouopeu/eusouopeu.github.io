@@ -15,7 +15,7 @@ const t = (group, key, lang) => langContent[group][key][lang];
 // ---- Preferences ------------------------------------------------
 // The prerendered HTML is always pt/light, so the first client render
 // must match it; the real preference is applied in an effect. With no
-// saved choice, the visitor's system theme and browser language win.
+// saved choice, the light theme and the browser language win.
 // Only an explicit toggle is persisted.
 
 const readStored = (key) => {
@@ -27,8 +27,8 @@ const store = (key, value) => {
 
 export const preferredTheme = () => {
     const saved = readStored('theme');
-    if (saved === 'light' || saved === 'dark') return saved;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    // Claro é sempre o padrão; só a escolha feita no botão muda o tema.
+    return saved === 'dark' ? 'dark' : 'light';
 };
 
 export const preferredLang = () => {

@@ -17,8 +17,7 @@
         (function () {
             var saved = null;
             try { saved = localStorage.getItem('theme'); } catch (e) {}
-            var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (saved) document.documentElement.setAttribute('data-tema', dark ? 'escuro' : 'claro');
+            document.documentElement.setAttribute('data-tema', saved === 'dark' ? 'escuro' : 'claro');
         })();
     </script>
     <main class="relative min-h-screen flex items-center justify-center text-center px-4 overflow-hidden">
