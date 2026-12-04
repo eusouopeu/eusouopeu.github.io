@@ -1,180 +1,203 @@
-/* Shared stylesheet for every page. Compiled by Tailwind into assets/styles.css (npm run build). */
+/* Folha única do portfólio, compilada pelo Tailwind 3 em assets/styles.css (npm run build).
+   Padrão visual do site do Interlúdio (~/Codigos/_shared/design-standards.md): toda cor, raio e tamanho sai das
+   variáveis abaixo, com nome pelo papel, e o tailwind.config.cjs só conhece esses nomes. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-    /* Ink / Azulejo — dark */
-    --bg: #0B1220;
-    --bg-alt: #0F1A2E;
-    --card: #121C31;
-    --card-hover: #16233C;
-    --border: #223049;
-    --ink: #ECEFF4;
-    --ink-dim: #92A0B8;
-    --azul: #5B93C4;
-    --azul-strong: #2F6690;
-    --btn: #2F6690;
-    --btn-hover: #255476;
-    --gold: #D4AF37;
-    --gold-ink: #D4AF37;
-    --gold-soft: rgba(212, 175, 55, 0.14);
-    --azul-soft: rgba(91, 147, 196, 0.14);
-    --overlay: rgba(11, 18, 32, 0.9);
+/* Padrão visual do site do Interlúdio (~/Codigos/_shared/design-standards.md, "Componentes de painel").
+   Todo tamanho e toda cor saem daqui, com nome pelo papel. Tema claro por padrão; escuro pelo sistema
+   (prefers-color-scheme) ou por data-tema="escuro". As classes do Tailwind usam os nomes do @theme. */
+:root,
+:root[data-tema="claro"] {
+  /* Escala purple do Tailwind (a primária é a 700). */
+  --purple-50: #faf5ff;
+  --purple-100: #f3e8ff;
+  --purple-200: #e9d5ff;
+  --purple-300: #d8b4fe;
+  --purple-400: #c084fc;
+  --purple-500: #a855f7;
+  --purple-600: #9333ea;
+  --purple-700: #7e22ce;
+  --purple-800: #6b21a8;
+  --purple-900: #581c87;
+  --purple-950: #3b0764;
+
+  /* Superfícies e texto */
+  --fundo: #f3f4f6;          /* área do conteúdo */
+  --barra: #f9fafb;          /* barra lateral e cabeçalho */
+  --superficie: #ffffff;     /* cartões */
+  --suave: var(--purple-50); /* realce leve, cabeçalho de sanfona */
+  --texto: #111827;
+  --texto-2: #1f2937;
+  --texto-sub: #4b5563;
+  --borda: #e5e7eb;
+  --borda-forte: #d1d5db;
+  --borda-card: var(--borda-forte); /* todo cartão leva borda cinza (borda-2 do Figma) */
+
+  /* Primária */
+  --primaria: var(--purple-700);
+  --primaria-forte: var(--purple-800);
+  --primaria-suave: var(--purple-100);
+  --primaria-linha: var(--purple-300);
+  --cabecalho-tabela: var(--selo); /* cabeçalho de tabela em roxo escuro, texto branco */
+  --sobre-primaria: #ffffff;
+  /* Destaque escuro: chamadas e etiquetas em roxo fechado com texto claro. */
+  --destaque: var(--purple-800);
+  --selo: var(--purple-700); /* selos, tags, pílulas e cabeçalho de tabela */
+  --selo-neutro: #6b7280; /* gray-500: selos de nível baixo e de código (R01, N1) */
+  --cabecalho-claro: var(--purple-300); /* cabeçalho das tabelas dentro de sanfona */
+  --sobre-cabecalho-claro: #111827;
+  --selo-suave: var(--purple-200); /* faixa da linha "Provável" nos cartões de tabela do celular */
+  --barra-celula: var(--purple-400); /* barra de valor dentro da célula de tabela, sobre trilho no tom do fundo */
+  /* Textura do destaque: listras diagonais finas em branco translúcido sobre o roxo. */
+  --textura-destaque: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.07) 0 2px, transparent 2px 12px);
+  --sobre-destaque: #ffffff;
+  --sobre-destaque-2: var(--purple-200);
+
+  /* Séries de gráfico e mapa de calor: degraus da primária, do mais claro ao mais forte. */
+  --serie-1: var(--purple-200);
+  --serie-2: var(--purple-400);
+  --serie-3: var(--purple-600);
+  --serie-4: var(--purple-800);
+
+  /* Cores semânticas (minimalismo.md): só para estado. */
+  --ok: #157a45;
+  --ok-suave: #e4f2ea;
+  --alerta: #b45309;
+  --alerta-suave: #fef3c7;
+  --erro: #b23a2f;
+  --erro-suave: #f8e9e7;
+  --foco: #2563eb;
+
+  /* QR code: sempre escuro sobre branco, nos dois temas, para a câmera ler. */
+  --qr-fundo: #ffffff;
+  --qr-tinta: #111827;
+
+  /* Sombra só para camada real (popover, gaveta, busca). */
+  --sombra-camada: 0 8px 24px rgb(17 24 39 / 0.14);
 }
 
-.light-theme {
-    /* Base — off-white/paper, near-black ink, neutral gray */
-    --bg: #F5F3EE;
-    --bg-alt: #FFFFFF;
-    --card: #FFFFFF;
-    --card-hover: #F7F5F0;
-    --border: #E1DDD2;
-    --ink: #171717;
-    --ink-dim: #636363;
-    /* Signature — petrol/teal */
-    --azul: #076F7A;
-    --azul-strong: #065F69;
-    --btn: #076F7A;
-    --btn-hover: #065F69;
-    /* Accent — burnt orange (decorative); --gold-ink is the AA-safe text variant */
-    --gold: #E76F32;
-    --gold-ink: #B4531F;
-    --gold-soft: rgba(231, 111, 50, 0.12);
-    --azul-soft: rgba(8, 127, 140, 0.10);
-    --overlay: rgba(245, 243, 238, 0.92);
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --fundo: #0d0915; --barra: #110c1a; --superficie: #1c1429; --suave: #170f24;
+    --texto: #f3f4f6; --texto-2: #e4e0ea; --texto-sub: #a59db3;
+    --borda: #2a2238; --borda-forte: #3b3150; --borda-card: var(--borda);
+    --primaria: var(--purple-400); --primaria-forte: var(--purple-300); --primaria-suave: var(--purple-950); --selo-suave: var(--purple-900); --barra-celula: var(--purple-700);
+    --primaria-linha: var(--purple-800); --cabecalho-tabela: var(--selo); --sobre-primaria: #110c1a;
+    --serie-1: var(--purple-950); --serie-2: var(--purple-800); --serie-3: var(--purple-500); --serie-4: var(--purple-300);
+    --ok: #4fae7c; --ok-suave: #163524; --alerta: #f59e0b; --alerta-suave: #3a2a0d; --erro: #e2776a; --erro-suave: #3a211d; --foco: #60a5fa;
+    --sombra-camada: 0 8px 24px rgb(0 0 0 / 0.5);
+  }
 }
+:root[data-tema="escuro"] {
+  --fundo: #0d0915; --barra: #110c1a; --superficie: #1c1429; --suave: #170f24;
+  --texto: #f3f4f6; --texto-2: #e4e0ea; --texto-sub: #a59db3;
+  --borda: #2a2238; --borda-forte: #3b3150; --borda-card: var(--borda);
+  --primaria: var(--purple-400); --primaria-forte: var(--purple-300); --primaria-suave: var(--purple-950); --selo-suave: var(--purple-900); --barra-celula: var(--purple-700);
+  --primaria-linha: var(--purple-800); --cabecalho-tabela: var(--selo); --sobre-primaria: #110c1a;
+  --serie-1: var(--purple-950); --serie-2: var(--purple-800); --serie-3: var(--purple-500); --serie-4: var(--purple-300);
+  --ok: #4fae7c; --ok-suave: #163524; --alerta: #f59e0b; --alerta-suave: #3a2a0d; --erro: #e2776a; --erro-suave: #3a211d; --foco: #60a5fa;
+  --sombra-camada: 0 8px 24px rgb(0 0 0 / 0.5);
+}
+:root { color-scheme: light dark; }
+:root[data-tema="claro"] { color-scheme: light; }
+:root[data-tema="escuro"] { color-scheme: dark; }
+
+:root {
+  --cinza-200: #e5e7eb; /* trilho da barra na célula, eixo e grade de gráfico */
+  --tamanho-titulo-pagina: 1.875rem;
+  --tamanho-numero-destaque: 3rem;
+  --largura-leitura: 720px;
+  --dur-micro: 180ms;
+  --dur-camada: 280ms;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) { --cinza-200: #2a2238; } }
+:root[data-tema="escuro"] { --cinza-200: #2a2238; }
+@media (min-width: 640px) {
+  :root { --tamanho-titulo-pagina: 2.25rem; --tamanho-numero-destaque: 3.5rem; }
+}
+
+
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/Montserrat-Variable.woff2") format("woff2"); }
 
 * { -webkit-tap-highlight-color: transparent; }
-
-html { background: var(--bg); scroll-behavior: smooth; }
-
+html { background: var(--fundo); scroll-behavior: smooth; }
 body {
-    font-family: 'IBM Plex Sans', sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    transition: background 0.3s ease, color 0.3s ease;
+    font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    background: var(--fundo);
+    color: var(--texto);
+    -webkit-font-smoothing: antialiased;
 }
-
-h1, h2, h3, .font-display { font-family: 'Fraunces', serif; }
-
-.font-mono { font-family: 'IBM Plex Mono', monospace; }
-
-::selection { background: var(--gold-soft); color: var(--ink); }
-
-:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 3px;
-    border-radius: 2px;
-}
+h1, h2, h3, .font-display { line-height: 1.15; letter-spacing: -0.02em; }
+::selection { background: var(--serie-1); color: var(--texto); }
+:focus-visible { outline: 2px solid var(--primaria); outline-offset: 2px; }
+button:active { transform: scale(0.98); }
 
 .skip-link {
-    position: absolute;
-    left: 1rem;
-    top: -4rem;
-    z-index: 100;
-    padding: 0.5rem 1rem;
-    border-radius: 0.375rem;
-    background: var(--btn);
-    color: #F8FAFC;
-    font-weight: 600;
-    transition: top 0.2s ease;
+    position: absolute; left: 1rem; top: -4rem; z-index: 100;
+    padding: 0.5rem 1rem; border-radius: 12px;
+    background: var(--selo); color: var(--sobre-destaque); font-weight: 600;
 }
 .skip-link:focus { top: 1rem; }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
-        scroll-behavior: auto !important;
-    }
+    * { animation: none !important; transition: none !important; }
     html { scroll-behavior: auto; }
 }
 
-.text-dim { color: var(--ink-dim); }
+.text-dim { color: var(--texto-sub); }
+/* Destaque de texto: roxo cheio, sem degradê. */
+.gradient-text { color: var(--primaria); }
 
-.gradient-text {
-    background: linear-gradient(100deg, var(--azul) 0%, var(--gold) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
+/* Faixa alternada: a barra (gray-50) contra o fundo (gray-100). */
+.section-alt { background-color: var(--barra); }
 
-.section-alt { background-color: var(--bg-alt); }
-
+/* Cartão: branco, borda gray-300 de 1 px, raio de 16 px, sem sombra. */
 .card {
-    background-color: var(--card);
-    border: 1px solid var(--border);
-    transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda-card);
+    border-radius: 16px;
+    transition: border-color 180ms ease;
 }
-.card:hover {
-    border-color: var(--azul);
-    transform: translateY(-4px);
-    background-color: var(--card-hover);
-}
-.card-static:hover { transform: none; }
+.card:hover { border-color: var(--primaria); }
+.card-static:hover { border-color: var(--borda-card); }
 
 .btn-primary {
-    background-color: var(--btn);
-    color: #F8FAFC;
-    border: 1px solid var(--btn);
-    transition: all 0.25s ease;
+    background-color: var(--primaria);
+    color: var(--sobre-primaria);
+    border: 1px solid var(--primaria);
+    transition: background-color 180ms ease, border-color 180ms ease;
 }
-.btn-primary:hover { background-color: var(--btn-hover); border-color: var(--btn-hover); }
+.btn-primary:hover { background-color: var(--primaria-forte); border-color: var(--primaria-forte); }
 
 .btn-ghost {
-    border: 1px solid var(--border);
-    color: var(--ink);
-    transition: all 0.25s ease;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda-forte);
+    color: var(--texto);
+    transition: border-color 180ms ease, color 180ms ease;
 }
-.btn-ghost:hover { border-color: var(--gold); color: var(--gold-ink); }
+.btn-ghost:hover { border-color: var(--primaria); color: var(--primaria); }
 
-.tag {
-    background-color: var(--azul-soft);
-    color: var(--azul);
-    border: 1px solid transparent;
-}
-.light-theme .tag { color: var(--azul-strong); }
+/* Selos: médio (purple-100, texto purple-800) e forte (purple-700, texto branco). */
+.tag { background-color: var(--primaria-suave); color: var(--primaria-forte); font-weight: 600; }
+.tag-gold { background-color: var(--selo); color: var(--sobre-destaque); font-weight: 600; }
 
-.tag-gold {
-    background-color: var(--gold-soft);
-    color: var(--gold-ink);
-    border: 1px solid transparent;
-}
-
-.fade-in-up {
-    opacity: 0;
-    transform: translateY(18px);
-    animation: fadeInUp 0.7s ease-out forwards;
-}
-@keyframes fadeInUp {
-    to { opacity: 1; transform: translateY(0); }
-}
-.fade-in-up.visible { opacity: 1; transform: translateY(0); }
+/* Conteúdo entra já visível: sem animação decorativa. */
+.fade-in-up, .fade-in-up.visible { opacity: 1; transform: none; }
 
 nav.scrolled {
-    background-color: var(--overlay);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
+    background-color: var(--barra);
+    border-bottom: 1px solid var(--borda);
 }
 
-.ledger-item {
-    position: relative;
-    padding-left: 28px;
-    border-left: 1px solid var(--border);
-}
+.ledger-item { position: relative; padding-left: 28px; border-left: 1px solid var(--borda-forte); }
 .ledger-item:last-child { border-left: 1px solid transparent; }
 .ledger-item::before {
-    content: '';
-    position: absolute;
-    left: -5px;
-    top: 6px;
-    width: 9px;
-    height: 9px;
-    border-radius: 2px;
-    transform: rotate(45deg);
-    background-color: var(--gold);
+    content: ''; position: absolute; left: -5px; top: 6px;
+    width: 9px; height: 9px; border-radius: 9999px; background-color: var(--primaria);
 }
 
 .cert-track {
@@ -184,52 +207,28 @@ nav.scrolled {
 .cert-track::-webkit-scrollbar { display: none; }
 .cert-track > * { scroll-snap-align: start; }
 
-/* Signature element: azulejo tile motif, used once, in the hero */
-.azulejo-field {
-    position: absolute;
-    inset: 0;
-    opacity: 0.16;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%235B93C4' stroke-width='1.2'%3E%3Ccircle cx='0' cy='0' r='70'/%3E%3Ccircle cx='200' cy='0' r='70'/%3E%3Ccircle cx='0' cy='200' r='70'/%3E%3Ccircle cx='200' cy='200' r='70'/%3E%3Ccircle cx='100' cy='100' r='30'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 200px 200px;
-    mask-image: radial-gradient(ellipse 60% 50% at 50% 22%, black 0%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 22%, black 0%, transparent 75%);
-}
-.light-theme .azulejo-field { opacity: 0.09; }
 
-.hero-frame {
-    border: 1px solid var(--border);
-    box-shadow: 0 0 0 6px var(--azul-soft);
-}
+/* O antigo motivo de azulejo do topo saiu: sem efeito decorativo. */
+.azulejo-field { display: none; }
 
-.eyebrow {
-    font-family: 'IBM Plex Mono', monospace;
-    letter-spacing: 0.14em;
-    font-size: 0.72rem;
-}
+.hero-frame { border: 1px solid var(--borda-card); }
+
+/* Rótulo em letra de forma roxa. */
+.eyebrow { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primaria); }
 
 .card-icon-tile {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, var(--azul-soft), transparent 70%);
-    border-bottom: 1px solid var(--border);
+    width: 100%; aspect-ratio: 16 / 10;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--primaria-suave);
+    border-bottom: 1px solid var(--borda-card);
 }
 
-/* Case-study long-form text */
+/* Texto longo do estudo de caso */
 .prose-case p + p { margin-top: 1rem; }
 .prose-case ul { list-style: none; padding: 0; }
 .prose-case li { position: relative; padding-left: 1.25rem; }
 .prose-case li + li { margin-top: 0.5rem; }
 .prose-case li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.62em;
-    width: 6px;
-    height: 6px;
-    border-radius: 1px;
-    transform: rotate(45deg);
-    background-color: var(--gold);
+    content: ''; position: absolute; left: 0; top: 0.62em;
+    width: 6px; height: 6px; border-radius: 9999px; background-color: var(--primaria);
 }
