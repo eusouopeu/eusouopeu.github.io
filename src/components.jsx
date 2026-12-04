@@ -126,7 +126,7 @@ const Navbar = ({ lang, setLang, theme, setTheme, homeHref = '#home', links = []
     return (
         <nav aria-label={t('a11y', 'mainNav', lang)} className={`fixed w-full z-50 top-0 py-3 md:py-4 transition-all duration-300 ${isScrolled ? 'scrolled' : ''}`}>
             <div className="container mx-auto px-4 md:px-8 flex justify-between items-center">
-                <a href={homeHref} className="text-subtitulo md:text-titulo font-display font-semibold gradient-text">Pedro Teles</a>
+                <a href={homeHref} className="text-subtitulo md:text-titulo font-display font-bold gradient-text">Pedro Teles</a>
                 {links.length > 0 && (
                     <div className="hidden md:flex items-center space-x-7 text-apoio font-medium tracking-wide">
                         {links.map(([href, label]) => (
@@ -195,11 +195,11 @@ const Hero = ({ lang, area }) => {
             <div ref={ref} className="relative max-w-3xl mx-auto fade-in-up">
                 <p className="eyebrow text-dim mb-6">{t('hero', 'eyebrow', lang)}</p>
                 <img src="images/profile-square.png" alt={t('a11y', 'portrait', lang)} width="128" height="128" className="hero-frame w-28 h-28 md:w-32 md:h-32 rounded-full mx-auto mb-5 object-cover" />
-                <h1 className="text-titulo-pagina sm:text-numero-destaque md:text-numero-destaque font-display font-semibold mb-4 leading-tight">
+                <h1 className="text-titulo-pagina sm:text-numero-destaque md:text-numero-destaque font-display font-bold mb-4 leading-tight">
                     {t('hero', 'greeting', lang)} <span className="gradient-text">Pedro Teles</span>
                 </h1>
                 <p className="text-subtitulo md:text-subtitulo mb-6 text-dim">{content.heroTitle[lang]}</p>
-                <p className="text-apoio md:text-apoio text-dim mb-7 tracking-wide">{t('hero', 'facts', lang)}</p>
+                <p className="font-mono text-apoio md:text-apoio text-dim mb-7">{t('hero', 'facts', lang)}</p>
                 <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
                     <ExternalLink href={content.resumeFile} lang={lang} data-goatcounter-click={`cv-${area}`} className="btn-primary font-semibold py-3 px-8 rounded-controle text-corpo w-full sm:w-auto">{t('hero', 'cvButton', lang)}</ExternalLink>
                     <SocialIcons lang={lang} />
@@ -225,17 +225,17 @@ const AboutAndExperience = ({ lang, area }) => {
                 <div className="grid md:grid-cols-5 gap-10 md:gap-12 items-start">
                     <div ref={aboutRef} className="md:col-span-2 fade-in-up">
                         <p className="eyebrow text-dim mb-3">{t('about', 'eyebrow', lang)}</p>
-                        <h2 className="text-titulo-pagina md:text-titulo-pagina font-display font-semibold mb-8">{t('about', 'title', lang)}</h2>
+                        <h2 className="text-titulo-pagina md:text-titulo-pagina font-display font-bold mb-8">{t('about', 'title', lang)}</h2>
                         <div className="space-y-4 text-corpo md:text-subtitulo leading-relaxed">
                             <p>{bio[lang]}</p>
                         </div>
                     </div>
                     <div ref={expRef} id="experience" className="md:col-span-3 fade-in-up" style={{ animationDelay: '0.1s' }}>
-                        <h2 className="text-titulo-pagina md:text-titulo-pagina font-display font-semibold mb-8">{t('experience', 'title', lang)}</h2>
+                        <h2 className="text-titulo-pagina md:text-titulo-pagina font-display font-bold mb-8">{t('experience', 'title', lang)}</h2>
                         <div className="space-y-6">
                             {experienceJobs.map(job => (
                                 <div key={job.id} className="ledger-item">
-                                    <p className="text-apoio text-dim mb-1 tracking-wide">{job[`date_${lang}`]}</p>
+                                    <p className="font-mono text-apoio text-dim mb-1">{job[`date_${lang}`]}</p>
                                     <h3 className="text-subtitulo font-semibold" style={{ color: 'var(--primaria)' }}>{job[`title_${lang}`]}</h3>
                                     <p className="text-corpo text-dim">{job.company}</p>
                                 </div>
@@ -292,7 +292,7 @@ const Portfolio = ({ lang, area }) => {
             <div className="container mx-auto px-4 md:px-8">
                 <div ref={ref} className="text-center mb-10 fade-in-up">
                     <p className="eyebrow text-dim mb-3">{t('portfolio', 'eyebrow', lang)}</p>
-                    <h2 className="text-titulo-pagina md:text-titulo-pagina font-display font-semibold mb-3">{t('portfolio', 'title', lang)}</h2>
+                    <h2 className="text-titulo-pagina md:text-titulo-pagina font-display font-bold mb-3">{t('portfolio', 'title', lang)}</h2>
                     <p className="text-dim">{t('portfolio', 'subtitle', lang)}</p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -311,7 +311,7 @@ const CertificateCard = ({ cert, lang, className = '', role }) => (
             <i className="fas fa-certificate text-titulo-pagina mb-4" aria-hidden="true" style={{ color: cert.category === 'product' ? 'var(--primaria)' : 'var(--primaria)' }}></i>
             <h3 className="text-corpo font-semibold mb-1" style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}>{cert[`name_${lang}`]}</h3>
             <p className="text-apoio italic text-dim mb-1">{cert.institution}</p>
-            <p className="text-apoio text-dim mb-5">{cert[`hours_${lang}`]}</p>
+            <p className="font-mono text-apoio text-dim mb-5">{cert[`hours_${lang}`]}</p>
             <ExternalLink href={cert.link} lang={lang} className="btn-ghost text-apoio font-medium py-2 px-4 rounded-controle mt-auto">
                 {t('certificates', 'download', lang)}<span className="sr-only">: {cert[`name_${lang}`]}</span>
             </ExternalLink>
@@ -347,7 +347,7 @@ const Certificates = ({ lang, area }) => {
             <div className="container mx-auto px-4 md:px-8">
                 <div className="text-center mb-6">
                     <p className="eyebrow text-dim mb-3">{t('certificates', 'eyebrow', lang)}</p>
-                    <h2 className="text-titulo-pagina md:text-titulo-pagina font-display font-semibold">{t('certificates', 'title', lang)}</h2>
+                    <h2 className="text-titulo-pagina md:text-titulo-pagina font-display font-bold">{t('certificates', 'title', lang)}</h2>
                 </div>
                 <div className="flex justify-center mb-8">
                     <div className="inline-flex rounded-full p-1" style={{ border: '1px solid var(--borda-card)' }}>
@@ -413,7 +413,7 @@ const Skills = ({ lang, area }) => {
             <div className="container mx-auto px-4 md:px-8">
                 <div className="text-center mb-10">
                     <p className="eyebrow text-dim mb-3">{t('skills', 'eyebrow', lang)}</p>
-                    <h2 className="text-titulo-pagina md:text-titulo-pagina font-display font-semibold">{t('skills', 'title', lang)}</h2>
+                    <h2 className="text-titulo-pagina md:text-titulo-pagina font-display font-bold">{t('skills', 'title', lang)}</h2>
                 </div>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-6xl mx-auto">
                     <div ref={groupsRef} className="card card-static p-6 md:p-8 rounded-card lg:col-span-2 fade-in-up">
@@ -458,7 +458,7 @@ const ContactStrip = ({ lang, subtitle }) => {
     return (
         <section id="contact" className="py-12 md:py-16 section-alt" style={{ borderTop: '1px solid var(--borda-card)' }}>
             <div ref={ref} className="container mx-auto px-4 md:px-8 text-center max-w-2xl fade-in-up">
-                <h2 className="text-titulo md:text-titulo-pagina font-display font-semibold mb-3">{t('footer', 'cta', lang)}</h2>
+                <h2 className="text-titulo md:text-titulo-pagina font-display font-bold mb-3">{t('footer', 'cta', lang)}</h2>
                 {subtitle && <p className="text-dim mb-8">{subtitle}</p>}
                 <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3">
                     <a href={`mailto:${contact.email}`} data-goatcounter-click="contato-email" className="btn-primary font-semibold py-3 px-6 rounded-controle text-corpo inline-flex items-center justify-center gap-2">
@@ -540,7 +540,7 @@ const AreaCard = ({ area, lang }) => (
         <div className="w-14 h-14 rounded-card flex items-center justify-center mb-5" style={{ background: 'var(--primaria-suave)' }} aria-hidden="true">
             <i className={`fas ${AREA_ICON[area]} text-titulo`} style={{ color: 'var(--primaria)' }}></i>
         </div>
-        <h2 className="text-subtitulo font-display font-semibold mb-2">{areaContent[area].label[lang]}</h2>
+        <h2 className="text-subtitulo font-display font-bold mb-2">{areaContent[area].label[lang]}</h2>
         <p className="text-apoio text-dim mb-5">{areaCardCopy[area][lang]}</p>
         <span className="btn-ghost text-apoio font-medium py-2 px-4 rounded-controle inline-flex items-center gap-2">
             {hubContent.viewProfile[lang]} <i className="fas fa-arrow-right" aria-hidden="true"></i>
@@ -561,7 +561,7 @@ export function Hub() {
                     <div className="relative max-w-2xl mx-auto">
                         <p className="eyebrow text-dim mb-6">{hubContent.eyebrow[lang]}</p>
                         <img src="images/profile-square.png" alt={t('a11y', 'portrait', lang)} width="128" height="128" className="hero-frame w-28 h-28 md:w-32 md:h-32 rounded-full mx-auto mb-7 object-cover" />
-                        <h1 className="text-titulo-pagina sm:text-numero-destaque md:text-numero-destaque font-display font-semibold mb-4 leading-tight">
+                        <h1 className="text-titulo-pagina sm:text-numero-destaque md:text-numero-destaque font-display font-bold mb-4 leading-tight">
                             {hubContent.greeting[lang]} <span className="gradient-text">Pedro Teles</span>
                         </h1>
                         <p className="text-subtitulo md:text-subtitulo mb-6 text-dim">{hubContent.title[lang]}</p>
@@ -619,12 +619,12 @@ export function CaseStudy({ slug }) {
                             <i className="fas fa-arrow-left" aria-hidden="true"></i>{caseStudyCopy.back[lang]}
                         </a>
                         <p className="eyebrow text-dim mb-4">{caseStudyCopy.eyebrow[lang]}</p>
-                        <h1 className="text-titulo-pagina sm:text-numero-destaque md:text-numero-destaque font-display font-semibold mb-4 leading-tight ">{study.title}</h1>
+                        <h1 className="text-titulo-pagina sm:text-numero-destaque md:text-numero-destaque font-display font-bold mb-4 leading-tight ">{study.title}</h1>
                         <p className="text-subtitulo md:text-subtitulo text-dim mb-8">{study.tagline[lang]}</p>
                         <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
                             {study.meta[lang].map(([k, v]) => (
                                 <div key={k}>
-                                    <dt className="eyebrow text-dim mb-1">{k.toUpperCase()}</dt>
+                                    <dt className="rotulo-mono text-dim mb-1">{k.toUpperCase()}</dt>
                                     <dd className="text-apoio">{v}</dd>
                                 </div>
                             ))}
@@ -648,7 +648,7 @@ export function CaseStudy({ slug }) {
                         <ul className="grid grid-cols-2 md:grid-cols-4 gap-6">
                             {study.metrics.map(m => (
                                 <li key={m.value + m.label.pt}>
-                                    <p className="text-titulo-pagina md:text-titulo-pagina font-display font-semibold gradient-text">{m.value}</p>
+                                    <p className="text-titulo-pagina md:text-titulo-pagina font-display font-bold gradient-text">{m.value}</p>
                                     <p className="text-apoio text-dim mt-1">{m.label[lang]}</p>
                                 </li>
                             ))}
@@ -660,13 +660,13 @@ export function CaseStudy({ slug }) {
                     {study.sections.map((section, i) => (
                         <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} style={{ scrollMarginTop: '6rem' }}>
                             <p className="text-apoio text-dim mb-2">{String(i + 1).padStart(2, '0')}</p>
-                            <h2 id={`${section.id}-title`} className="text-titulo md:text-titulo-pagina font-display font-semibold mb-6">{section.title[lang]}</h2>
+                            <h2 id={`${section.id}-title`} className="text-titulo md:text-titulo-pagina font-display font-bold mb-6">{section.title[lang]}</h2>
                             {section.body && <RichBody blocks={section.body[lang]} />}
                             {section.decisions && (
                                 <ol className="space-y-4">
                                     {section.decisions.map((d, j) => (
                                         <li key={j} className="card card-static rounded-card p-6">
-                                            <p className="eyebrow mb-2" style={{ color: 'var(--primaria-forte)' }}>{caseStudyCopy.decision[lang].toUpperCase()} {j + 1}</p>
+                                            <p className="rotulo-mono mb-2" style={{ color: 'var(--primaria-forte)' }}>{caseStudyCopy.decision[lang].toUpperCase()} {j + 1}</p>
                                             <h3 className="text-subtitulo font-semibold mb-2" style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}>{d.what[lang]}</h3>
                                             <p className="text-dim leading-relaxed"><span className="sr-only">{caseStudyCopy.why[lang]}: </span>{d.why[lang]}</p>
                                         </li>

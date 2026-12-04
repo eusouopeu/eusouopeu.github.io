@@ -8,7 +8,7 @@ module.exports = {
     content: ['./src/**/*.{js,jsx,html}', './404.html'],
     theme: {
         colors: { transparent: 'transparent', current: 'currentColor', ...Object.fromEntries(cores.map((c) => [c, v(c)])) },
-        fontFamily: { sans: ['Montserrat', 'system-ui', 'sans-serif'], display: ['Montserrat', 'system-ui', 'sans-serif'] },
+        fontFamily: { sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'], display: ['"Source Serif 4"', 'Georgia', 'serif'], serif: ['"Source Serif 4"', 'Georgia', 'serif'], mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'] },
         fontSize: {
             apoio: ['0.875rem', '1.5'],
             corpo: ['1rem', '1.5'],
