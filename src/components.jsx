@@ -535,8 +535,8 @@ const areaCardCopy = {
 const AREA_ORDER = ['financas', 'operacoes', 'growth', 'produto'];
 const AREA_ICON = { financas: 'fa-chart-line', operacoes: 'fa-gears', growth: 'fa-rocket', produto: 'fa-layer-group' };
 
-const AreaCard = ({ area, lang }) => (
-    <a href={`${area}.html`} data-goatcounter-click={`hub-${area}`} className="card rounded-card p-8 flex flex-col items-start text-left no-underline transition-transform" style={{ color: 'var(--texto)' }}>
+const AreaCard = ({ area, lang, textura }) => (
+    <a href={`${area}.html`} data-goatcounter-click={`hub-${area}`} className={`card rounded-card p-8 flex flex-col items-start text-left no-underline transition-transform ${textura ? `textura-${textura}` : ''}`} style={{ color: 'var(--texto)' }}>
         <div className="w-14 h-14 rounded-card flex items-center justify-center mb-5" style={{ background: 'var(--primaria-suave)' }} aria-hidden="true">
             <i className={`fas ${AREA_ICON[area]} text-titulo`} style={{ color: 'var(--primaria)' }}></i>
         </div>
@@ -579,7 +579,7 @@ export function Hub() {
                     <div className="container mx-auto px-4 md:px-8">
                         <p id="picker" className="eyebrow text-dim mb-10 text-center">{hubContent.pickerEyebrow[lang]}</p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
-                            {AREA_ORDER.map(area => <AreaCard key={area} area={area} lang={lang} />)}
+                            {AREA_ORDER.map((area, i) => <AreaCard key={area} area={area} lang={lang} textura={i === 0 ? 'pontos-a' : i === 2 ? 'pontos-c' : undefined} />)}
                         </div>
                     </div>
                 </section>

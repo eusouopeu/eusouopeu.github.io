@@ -8,7 +8,7 @@ module.exports = {
     content: ['./src/**/*.{js,jsx,html}', './404.html'],
     theme: {
         colors: { transparent: 'transparent', current: 'currentColor', ...Object.fromEntries(cores.map((c) => [c, v(c)])) },
-        fontFamily: { sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'], display: ['"Source Serif 4"', 'Georgia', 'serif'], serif: ['"Source Serif 4"', 'Georgia', 'serif'], mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'] },
+        fontFamily: { sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'], display: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'], mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'] },
         fontSize: {
             apoio: ['0.875rem', '1.5'],
             corpo: ['1rem', '1.5'],
@@ -18,7 +18,7 @@ module.exports = {
             'titulo-pagina': ['var(--tamanho-titulo-pagina)', '1.15'],
             'numero-destaque': ['var(--tamanho-numero-destaque)', '1.05'],
         },
-        borderRadius: { none: '0', marca: '4px', controle: '12px', card: '16px', folha: '24px', full: '9999px' },
+        borderRadius: { none: '0', marca: '4px', controle: '8px', card: '12px', folha: '24px', full: '9999px' },
         boxShadow: { none: 'none', camada: 'var(--sombra-camada)' },
         extend: {},
     },
