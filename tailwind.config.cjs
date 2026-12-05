@@ -9,18 +9,31 @@ module.exports = {
     theme: {
         colors: { transparent: 'transparent', current: 'currentColor', ...Object.fromEntries(cores.map((c) => [c, v(c)])) },
         fontFamily: { sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'], display: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'], mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'] },
+        // Escala de texto por papel (variáveis em src/styles.css): celular 11/13/15/18/26, desktop 12/14/20/28/42.
         fontSize: {
-            apoio: ['0.875rem', '1.5'],
-            corpo: ['1rem', '1.5'],
-            subtitulo: ['1.125rem', '1.3'],
-            titulo: ['1.5rem', '1.2'],
-            'numero-chave': ['2rem', '1.15'],
-            'titulo-pagina': ['var(--tamanho-titulo-pagina)', '1.15'],
-            'numero-destaque': ['var(--tamanho-numero-destaque)', '1.05'],
+            micro: [v('tam-micro'), '1.45'],
+            apoio: [v('tam-apoio'), '1.5'],
+            corpo: [v('tam-corpo'), '1.5'],
+            campo: [v('tam-campo'), '1.4'],
+            chamada: [v('tam-chamada'), '1.35'],
+            subtitulo: [v('tam-subtitulo'), '1.4'],
+            titulo: [v('tam-titulo'), '1.2'],
+            'numero-chave': [v('tam-numero-chave'), '1.15'],
+            'titulo-pagina': [v('tamanho-titulo-pagina'), '1.15'],
+            unidade: v('tam-unidade'),
         },
         borderRadius: { none: '0', marca: '4px', controle: '8px', card: '12px', folha: '24px', full: '9999px' },
         boxShadow: { none: 'none', camada: 'var(--sombra-camada)' },
-        extend: {},
+        extend: {
+            // Alturas de controle visíveis e padding horizontal (design-standards.md, "Estilização").
+            spacing: {
+                'controle-pequeno': v('controle-pequeno'),
+                controle: v('controle'),
+                'controle-cta': v('controle-cta'),
+                'controle-x': v('controle-px'),
+                'controle-cta-x': v('controle-cta-px'),
+            },
+        },
     },
     plugins: [],
 };

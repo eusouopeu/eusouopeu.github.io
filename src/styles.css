@@ -103,15 +103,40 @@
 
 :root {
   --cinza-200: #ece7dc; /* trilho da barra na célula, eixo e grade de gráfico */
-  --tamanho-titulo-pagina: 1.875rem;
-  --tamanho-numero-destaque: 3rem;
   --largura-leitura: 720px;
   --dur-micro: 180ms;
   --dur-camada: 280ms;
+  --toque: 44px;             /* área de toque mínima no celular (padding ou ::after, não altura visível) */
+  /* Alturas de controle visíveis: pílula e selo clicável 28, botão e campo 32 no desktop e 36 no celular,
+     ação principal do celular 44. Padding horizontal 12 (16 no CTA). */
+  --controle-pequeno: 28px;
+  --controle: 32px;
+  --controle-cta: 44px;
+  --controle-px: 12px;
+  --controle-cta-px: 16px;
+
+  /* Escala de texto por papel, igual à do site do Interlúdio. Desktop: micro 12, apoio e corpo 14,
+     chamada 20, subtítulo 16, título de seção 28, número do KPI 36 e título da página 42. */
+  --tam-micro: 0.75rem;
+  --tam-apoio: 0.875rem;
+  --tam-corpo: 0.875rem;
+  --tam-campo: 0.875rem;
+  --tam-chamada: 1.25rem;
+  --tam-subtitulo: 1rem;
+  --tam-titulo: 1.75rem;
+  --tam-numero-chave: 2.25rem;
+  --tamanho-titulo-pagina: 2.625rem;
+  --tam-unidade: 0.5556em;
 }
 :root[data-tema="escuro"] { --cinza-200: #403d39; }
-@media (min-width: 640px) {
-  :root { --tamanho-titulo-pagina: 2.25rem; --tamanho-numero-destaque: 3.5rem; }
+/* Celular: escala compacta (11, 13, 15, 18, 26); campo de texto com 16 para o iOS não dar zoom. */
+@media (max-width: 639px) {
+  :root {
+    --controle: 36px;
+    --tam-micro: 0.6875rem; --tam-apoio: 0.8125rem; --tam-corpo: 0.8125rem; --tam-campo: 1rem;
+    --tam-chamada: 0.9375rem; --tam-subtitulo: 0.9375rem; --tam-titulo: 1.125rem;
+    --tam-numero-chave: 1.625rem; --tamanho-titulo-pagina: 1.625rem; --tam-unidade: 0.5em;
+  }
 }
 
 
@@ -134,14 +159,36 @@ body {
     color: var(--texto);
     -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3, .font-display { line-height: 1.15; letter-spacing: -0.01em; }
+h1, h2, h3, .font-display { line-height: 1.15; letter-spacing: -0.02em; }
 ::selection { background: var(--serie-1); color: var(--texto); }
 :focus-visible { outline: 2px solid var(--primaria); outline-offset: 2px; }
 button:active { transform: scale(0.98); }
+input, textarea, select { font-size: var(--tam-campo); }
+
+/* Área de toque de 44 × 44 px no celular sem engordar o controle visível: camada ::after invisível. */
+@media (max-width: 639px) {
+  .toque { position: relative; }
+  .toque::after {
+    content: ""; position: absolute; top: 50%; left: 50%;
+    width: max(100%, var(--toque)); height: max(100%, var(--toque));
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Botão: 32 px no desktop e 36 no celular, padding 12, raio de controle; o de ação principal (CTA) sobe
+   para 44 px com padding 16 no celular. */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  height: var(--controle); padding-inline: var(--controle-px);
+  border-radius: 8px; font-size: var(--tam-apoio); font-weight: 600; white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .botao-cta { height: var(--controle-cta); padding-inline: var(--controle-cta-px); }
+}
 
 .skip-link {
     position: absolute; left: 1rem; top: -4rem; z-index: 100;
-    padding: 0.5rem 1rem; border-radius: 12px;
+    padding: 0.5rem 1rem; border-radius: 8px;
     background: var(--selo); color: var(--sobre-destaque); font-weight: 600;
 }
 .skip-link:focus { top: 1rem; }
@@ -219,7 +266,7 @@ nav.scrolled {
 /* Título especial (rótulo de seção em destaque): IBM Plex Mono 700, caixa alta, 15 px, roxo. */
 .eyebrow { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.9375rem; font-weight: 700; line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primaria); }
 /* Rótulo pequeno em mono (metadados do estudo de caso). */
-.rotulo-mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primaria); }
+.rotulo-mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: var(--tam-micro); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primaria); }
 
 .card-icon-tile {
     width: 100%; aspect-ratio: 16 / 10;
@@ -243,6 +290,10 @@ nav.scrolled {
 
 /* Plex Mono em todo rótulo em caixa alta; títulos em Plex Sans 700. */
 .uppercase { font-family: "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.1em; }
+/* Desktop: rótulo mono em caixa alta 12 px, 700, 0,04em. */
+@media (min-width: 640px) {
+  .uppercase, .rotulo-mono { letter-spacing: 0.04em; }
+}
 h1, h2 { font-weight: 700; }
 
 /* Texturas (design-standards.md, "Texturas"). Pontilhado roxo em parte do cartão (A canto superior direito,

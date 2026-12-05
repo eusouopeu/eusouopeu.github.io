@@ -89,7 +89,7 @@ const NavControls = ({ lang, setLang, theme, setTheme }) => (
         <button
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
             aria-label={t('a11y', theme === 'dark' ? 'themeToLight' : 'themeToDark', lang)}
-            className="text-subtitulo text-dim hover:text-current transition-colors duration-300"
+            className="toque inline-flex h-controle w-controle items-center justify-center rounded-full text-chamada text-dim hover:text-current transition-colors duration-300"
         >
             <i className={`fas ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`} aria-hidden="true"></i>
         </button>
@@ -97,7 +97,7 @@ const NavControls = ({ lang, setLang, theme, setTheme }) => (
             onClick={() => setLang(lang === 'pt' ? 'en' : 'pt')}
             aria-label={t('a11y', 'langToggle', lang)}
             lang={lang === 'pt' ? 'en' : 'pt'}
-            className="text-apoio font-semibold text-dim hover:text-current transition-colors duration-300 border border-current rounded-marca px-2 py-1"
+            className="toque inline-flex h-controle-pequeno items-center text-apoio font-semibold text-dim hover:text-current transition-colors duration-300 border border-current rounded-full px-controle-x"
             style={{ borderColor: 'var(--borda-card)' }}
         >
             {lang === 'pt' ? 'EN' : 'PT'}
@@ -126,7 +126,7 @@ const Navbar = ({ lang, setLang, theme, setTheme, homeHref = '#home', links = []
     return (
         <nav aria-label={t('a11y', 'mainNav', lang)} className={`fixed w-full z-50 top-0 py-3 md:py-4 transition-all duration-300 ${isScrolled ? 'scrolled' : ''}`}>
             <div className="container mx-auto px-4 md:px-8 flex justify-between items-center">
-                <a href={homeHref} className="text-subtitulo md:text-titulo font-display font-bold gradient-text">Pedro Teles</a>
+                <a href={homeHref} className="text-chamada font-display font-bold gradient-text">Pedro Teles</a>
                 {links.length > 0 && (
                     <div className="hidden md:flex items-center space-x-7 text-apoio font-medium tracking-wide">
                         {links.map(([href, label]) => (
@@ -142,7 +142,7 @@ const Navbar = ({ lang, setLang, theme, setTheme, homeHref = '#home', links = []
                             aria-label={t('a11y', isMenuOpen ? 'menuClose' : 'menuOpen', lang)}
                             aria-expanded={isMenuOpen}
                             aria-controls="mobile-menu"
-                            className="md:hidden text-subtitulo"
+                            className="toque md:hidden inline-flex h-controle w-controle items-center justify-center rounded-full text-chamada"
                         >
                             <i className={`fas ${isMenuOpen ? 'fa-times' : 'fa-bars'}`} aria-hidden="true"></i>
                         </button>
@@ -152,7 +152,7 @@ const Navbar = ({ lang, setLang, theme, setTheme, homeHref = '#home', links = []
             {links.length > 0 && (
                 <div id="mobile-menu" hidden={!isMenuOpen} className="md:hidden mt-3" style={{ backgroundColor: 'var(--superficie)', borderTop: '1px solid var(--borda-card)' }}>
                     {links.map(([href, label]) => (
-                        <a key={href} href={href} className="block py-3 px-6 text-apoio text-dim" onClick={() => setIsMenuOpen(false)}>{label}</a>
+                        <a key={href} href={href} className="flex min-h-controle-cta items-center px-6 text-apoio text-dim" onClick={() => setIsMenuOpen(false)}>{label}</a>
                     ))}
                 </div>
             )}
@@ -195,17 +195,17 @@ const Hero = ({ lang, area }) => {
             <div ref={ref} className="relative max-w-3xl mx-auto fade-in-up">
                 <p className="eyebrow text-dim mb-6">{t('hero', 'eyebrow', lang)}</p>
                 <img src="images/profile-square.png" alt={t('a11y', 'portrait', lang)} width="128" height="128" className="hero-frame w-28 h-28 md:w-32 md:h-32 rounded-full mx-auto mb-5 object-cover" />
-                <h1 className="text-titulo-pagina sm:text-numero-destaque md:text-numero-destaque font-display font-bold mb-4 leading-tight">
+                <h1 className="text-titulo-pagina font-display font-bold mb-4">
                     {t('hero', 'greeting', lang)} <span className="gradient-text">Pedro Teles</span>
                 </h1>
-                <p className="text-subtitulo md:text-subtitulo mb-6 text-dim">{content.heroTitle[lang]}</p>
+                <p className="text-subtitulo mb-6 text-dim">{content.heroTitle[lang]}</p>
                 <p className="font-mono text-apoio md:text-apoio text-dim mb-7">{t('hero', 'facts', lang)}</p>
                 <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
-                    <ExternalLink href={content.resumeFile} lang={lang} data-goatcounter-click={`cv-${area}`} className="btn-primary font-semibold py-3 px-8 rounded-controle text-corpo w-full sm:w-auto">{t('hero', 'cvButton', lang)}</ExternalLink>
+                    <ExternalLink href={content.resumeFile} lang={lang} data-goatcounter-click={`cv-${area}`} className="btn-primary botao botao-cta w-full sm:w-auto">{t('hero', 'cvButton', lang)}</ExternalLink>
                     <SocialIcons lang={lang} />
                 </div>
             </div>
-            <a href="#about" aria-label={t('hero', 'scrollHint', lang)} className="absolute bottom-8 text-dim text-subtitulo animate-bounce hidden sm:block">
+            <a href="#about" aria-label={t('hero', 'scrollHint', lang)} className="absolute bottom-8 text-dim text-subtitulo hidden sm:block">
                 <i className="fas fa-chevron-down" aria-hidden="true"></i>
             </a>
         </header>
@@ -225,18 +225,18 @@ const AboutAndExperience = ({ lang, area }) => {
                 <div className="grid md:grid-cols-5 gap-10 md:gap-12 items-start">
                     <div ref={aboutRef} className="md:col-span-2 fade-in-up">
                         <p className="eyebrow text-dim mb-3">{t('about', 'eyebrow', lang)}</p>
-                        <h2 className="text-titulo-pagina md:text-titulo-pagina font-display font-bold mb-8">{t('about', 'title', lang)}</h2>
-                        <div className="space-y-4 text-corpo md:text-subtitulo leading-relaxed">
+                        <h2 className="text-titulo font-display font-bold mb-8">{t('about', 'title', lang)}</h2>
+                        <div className="space-y-4 text-corpo leading-relaxed">
                             <p>{bio[lang]}</p>
                         </div>
                     </div>
                     <div ref={expRef} id="experience" className="md:col-span-3 fade-in-up" style={{ animationDelay: '0.1s' }}>
-                        <h2 className="text-titulo-pagina md:text-titulo-pagina font-display font-bold mb-8">{t('experience', 'title', lang)}</h2>
+                        <h2 className="text-titulo font-display font-bold mb-8">{t('experience', 'title', lang)}</h2>
                         <div className="space-y-6">
                             {experienceJobs.map(job => (
                                 <div key={job.id} className="ledger-item">
                                     <p className="font-mono text-apoio text-dim mb-1">{job[`date_${lang}`]}</p>
-                                    <h3 className="text-subtitulo font-semibold" style={{ color: 'var(--primaria)' }}>{job[`title_${lang}`]}</h3>
+                                    <h3 className="text-chamada font-semibold" style={{ color: 'var(--primaria)' }}>{job[`title_${lang}`]}</h3>
                                     <p className="text-corpo text-dim">{job.company}</p>
                                 </div>
                             ))}
@@ -257,18 +257,18 @@ const ProjectCard = ({ project, lang, index }) => {
             </div>
             <div className="p-6 flex flex-col flex-1">
                 <div className="flex flex-wrap gap-2 mb-3">
-                    <span className="tag text-apoio px-2 py-1 rounded-marca">{project.lang}</span>
-                    {study && <span className="tag-gold text-apoio px-2 py-1 rounded-marca">{t('portfolio', 'caseStudy', lang)}</span>}
+                    <span className="tag text-apoio px-3 py-1 rounded-full">{project.lang}</span>
+                    {study && <span className="tag-gold text-apoio px-3 py-1 rounded-full">{t('portfolio', 'caseStudy', lang)}</span>}
                 </div>
-                <h3 className="text-subtitulo font-semibold mb-2 ">{project[`title_${lang}`]}</h3>
+                <h3 className="text-chamada font-semibold mb-2 ">{project[`title_${lang}`]}</h3>
                 <p className="text-apoio text-dim mb-5 flex-1">{project[`description_${lang}`]}</p>
                 <div className="flex flex-wrap gap-2">
                     {study && (
-                        <a href={`estudo-${study.slug}.html`} data-goatcounter-click={`estudo-${study.slug}`} className="btn-primary text-apoio font-medium py-2 px-4 rounded-controle inline-flex items-center gap-2">
+                        <a href={`estudo-${study.slug}.html`} data-goatcounter-click={`estudo-${study.slug}`} className="btn-primary botao inline-flex items-center gap-2">
                             <i className="fas fa-book-open" aria-hidden="true"></i>{t('portfolio', 'caseStudy', lang)}
                         </a>
                     )}
-                    <ExternalLink href={project.link} lang={lang} data-goatcounter-click={`projeto-${project.id}`} className="btn-ghost text-apoio font-medium py-2 px-4 rounded-controle inline-flex items-center gap-2">
+                    <ExternalLink href={project.link} lang={lang} data-goatcounter-click={`projeto-${project.id}`} className="btn-ghost botao inline-flex items-center gap-2">
                         <i className="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>{t('portfolio', 'view', lang)}
                     </ExternalLink>
                 </div>
@@ -292,7 +292,7 @@ const Portfolio = ({ lang, area }) => {
             <div className="container mx-auto px-4 md:px-8">
                 <div ref={ref} className="text-center mb-10 fade-in-up">
                     <p className="eyebrow text-dim mb-3">{t('portfolio', 'eyebrow', lang)}</p>
-                    <h2 className="text-titulo-pagina md:text-titulo-pagina font-display font-bold mb-3">{t('portfolio', 'title', lang)}</h2>
+                    <h2 className="text-titulo font-display font-bold mb-3">{t('portfolio', 'title', lang)}</h2>
                     <p className="text-dim">{t('portfolio', 'subtitle', lang)}</p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -312,7 +312,7 @@ const CertificateCard = ({ cert, lang, className = '', role }) => (
             <h3 className="text-corpo font-semibold mb-1" style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}>{cert[`name_${lang}`]}</h3>
             <p className="text-apoio italic text-dim mb-1">{cert.institution}</p>
             <p className="font-mono text-apoio text-dim mb-5">{cert[`hours_${lang}`]}</p>
-            <ExternalLink href={cert.link} lang={lang} className="btn-ghost text-apoio font-medium py-2 px-4 rounded-controle mt-auto">
+            <ExternalLink href={cert.link} lang={lang} className="btn-ghost botao mt-auto">
                 {t('certificates', 'download', lang)}<span className="sr-only">: {cert[`name_${lang}`]}</span>
             </ExternalLink>
         </div>
@@ -340,28 +340,28 @@ const Certificates = ({ lang, area }) => {
         track.scrollTo({ left: target, behavior: reduceMotion ? 'auto' : 'smooth' });
     };
 
-    const toggleStyle = (active) => (active ? { backgroundColor: 'var(--primaria)', color: '#F8FAFC' } : { color: 'var(--texto-sub)' });
+    const toggleStyle = (active) => (active ? { backgroundColor: 'var(--superficie)', borderColor: 'var(--borda-forte)', color: 'var(--texto)', fontWeight: 600 } : { borderColor: 'transparent', color: 'var(--texto-sub)' });
 
     return (
         <section id="certificates" ref={ref} className="py-12 md:py-16 section-alt fade-in-up" style={{ borderTop: '1px solid var(--borda-card)', borderBottom: '1px solid var(--borda-card)' }}>
             <div className="container mx-auto px-4 md:px-8">
                 <div className="text-center mb-6">
                     <p className="eyebrow text-dim mb-3">{t('certificates', 'eyebrow', lang)}</p>
-                    <h2 className="text-titulo-pagina md:text-titulo-pagina font-display font-bold">{t('certificates', 'title', lang)}</h2>
+                    <h2 className="text-titulo font-display font-bold">{t('certificates', 'title', lang)}</h2>
                 </div>
                 <div className="flex justify-center mb-8">
-                    <div className="inline-flex rounded-full p-1" style={{ border: '1px solid var(--borda-card)' }}>
-                        <button onClick={() => setViewMode('carousel')} aria-pressed={viewMode === 'carousel'} className="text-apoio font-medium py-2 px-4 rounded-full inline-flex items-center gap-2 transition-colors duration-200" style={toggleStyle(viewMode === 'carousel')}>
+                    <div className="inline-flex gap-0.5 rounded-full p-0.5" style={{ backgroundColor: 'var(--barra)' }}>
+                        <button onClick={() => setViewMode('carousel')} aria-pressed={viewMode === 'carousel'} className="toque border text-apoio font-medium min-h-controle-pequeno px-controle-x rounded-full inline-flex items-center gap-2 transition-colors duration-200" style={toggleStyle(viewMode === 'carousel')}>
                             <i className="fas fa-images" aria-hidden="true"></i>{t('certificates', 'viewCarousel', lang)}
                         </button>
-                        <button onClick={() => setViewMode('all')} aria-pressed={viewMode === 'all'} className="text-apoio font-medium py-2 px-4 rounded-full inline-flex items-center gap-2 transition-colors duration-200" style={toggleStyle(viewMode === 'all')}>
+                        <button onClick={() => setViewMode('all')} aria-pressed={viewMode === 'all'} className="toque border text-apoio font-medium min-h-controle-pequeno px-controle-x rounded-full inline-flex items-center gap-2 transition-colors duration-200" style={toggleStyle(viewMode === 'all')}>
                             <i className="fas fa-grip" aria-hidden="true"></i>{t('certificates', 'viewAll', lang)}
                         </button>
                     </div>
                 </div>
                 {viewMode === 'carousel' ? (
                     <div className="flex items-center gap-3">
-                        <button onClick={() => scrollByCard(-1)} aria-label={t('certificates', 'prev', lang)} aria-controls="cert-track" className="btn-ghost hidden sm:flex flex-shrink-0 w-10 h-10 rounded-full items-center justify-center">
+                        <button onClick={() => scrollByCard(-1)} aria-label={t('certificates', 'prev', lang)} aria-controls="cert-track" className="btn-ghost hidden sm:flex flex-shrink-0 w-controle h-controle rounded-full items-center justify-center">
                             <i className="fas fa-chevron-left" aria-hidden="true"></i>
                         </button>
                         <div
@@ -376,7 +376,7 @@ const Certificates = ({ lang, area }) => {
                                 <CertificateCard key={cert.id} cert={cert} lang={lang} role="listitem" className="flex-shrink-0 w-60" />
                             ))}
                         </div>
-                        <button onClick={() => scrollByCard(1)} aria-label={t('certificates', 'next', lang)} aria-controls="cert-track" className="btn-ghost hidden sm:flex flex-shrink-0 w-10 h-10 rounded-full items-center justify-center">
+                        <button onClick={() => scrollByCard(1)} aria-label={t('certificates', 'next', lang)} aria-controls="cert-track" className="btn-ghost hidden sm:flex flex-shrink-0 w-controle h-controle rounded-full items-center justify-center">
                             <i className="fas fa-chevron-right" aria-hidden="true"></i>
                         </button>
                     </div>
@@ -413,7 +413,7 @@ const Skills = ({ lang, area }) => {
             <div className="container mx-auto px-4 md:px-8">
                 <div className="text-center mb-10">
                     <p className="eyebrow text-dim mb-3">{t('skills', 'eyebrow', lang)}</p>
-                    <h2 className="text-titulo-pagina md:text-titulo-pagina font-display font-bold">{t('skills', 'title', lang)}</h2>
+                    <h2 className="text-titulo font-display font-bold">{t('skills', 'title', lang)}</h2>
                 </div>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-6xl mx-auto">
                     <div ref={groupsRef} className="card card-static p-6 md:p-8 rounded-card lg:col-span-2 fade-in-up">
@@ -428,7 +428,7 @@ const Skills = ({ lang, area }) => {
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                             {languages.map(language => (
                                 <div key={language.id} className="text-center">
-                                    <p className="text-subtitulo font-semibold">{language[`name_${lang}`]}</p>
+                                    <p className="text-chamada font-semibold">{language[`name_${lang}`]}</p>
                                     <p className="text-apoio text-dim">{language[`level_${lang}`]}</p>
                                 </div>
                             ))}
@@ -458,17 +458,17 @@ const ContactStrip = ({ lang, subtitle }) => {
     return (
         <section id="contact" className="py-12 md:py-16 section-alt" style={{ borderTop: '1px solid var(--borda-card)' }}>
             <div ref={ref} className="container mx-auto px-4 md:px-8 text-center max-w-2xl fade-in-up">
-                <h2 className="text-titulo md:text-titulo-pagina font-display font-bold mb-3">{t('footer', 'cta', lang)}</h2>
+                <h2 className="text-titulo font-display font-bold mb-3">{t('footer', 'cta', lang)}</h2>
                 {subtitle && <p className="text-dim mb-8">{subtitle}</p>}
                 <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3">
-                    <a href={`mailto:${contact.email}`} data-goatcounter-click="contato-email" className="btn-primary font-semibold py-3 px-6 rounded-controle text-corpo inline-flex items-center justify-center gap-2">
+                    <a href={`mailto:${contact.email}`} data-goatcounter-click="contato-email" className="btn-primary botao botao-cta inline-flex items-center justify-center gap-2">
                         <i className="fas fa-envelope" aria-hidden="true"></i>{t('footer', 'emailButton', lang)}
                     </a>
-                    <ExternalLink href={contact.linkedin} lang={lang} data-goatcounter-click="contato-linkedin" className="btn-ghost font-semibold py-3 px-6 rounded-controle text-corpo inline-flex items-center justify-center gap-2">
+                    <ExternalLink href={contact.linkedin} lang={lang} data-goatcounter-click="contato-linkedin" className="btn-ghost botao botao-cta inline-flex items-center justify-center gap-2">
                         <i className="fab fa-linkedin" aria-hidden="true"></i>{t('footer', 'linkedinButton', lang)}
                     </ExternalLink>
                     {contact.calendar && (
-                        <ExternalLink href={contact.calendar} lang={lang} data-goatcounter-click="contato-agenda" className="btn-ghost font-semibold py-3 px-6 rounded-controle text-corpo inline-flex items-center justify-center gap-2">
+                        <ExternalLink href={contact.calendar} lang={lang} data-goatcounter-click="contato-agenda" className="btn-ghost botao botao-cta inline-flex items-center justify-center gap-2">
                             <i className="fas fa-calendar-days" aria-hidden="true"></i>{t('footer', 'calendarButton', lang)}
                         </ExternalLink>
                     )}
@@ -540,9 +540,9 @@ const AreaCard = ({ area, lang, textura }) => (
         <div className="w-14 h-14 rounded-card flex items-center justify-center mb-5" style={{ background: 'var(--primaria-suave)' }} aria-hidden="true">
             <i className={`fas ${AREA_ICON[area]} text-titulo`} style={{ color: 'var(--primaria)' }}></i>
         </div>
-        <h2 className="text-subtitulo font-display font-bold mb-2">{areaContent[area].label[lang]}</h2>
+        <h2 className="text-chamada font-display font-bold mb-2">{areaContent[area].label[lang]}</h2>
         <p className="text-apoio text-dim mb-5">{areaCardCopy[area][lang]}</p>
-        <span className="btn-ghost text-apoio font-medium py-2 px-4 rounded-controle inline-flex items-center gap-2">
+        <span className="btn-ghost botao inline-flex items-center gap-2">
             {hubContent.viewProfile[lang]} <i className="fas fa-arrow-right" aria-hidden="true"></i>
         </span>
     </a>
@@ -561,14 +561,14 @@ export function Hub() {
                     <div className="relative max-w-2xl mx-auto">
                         <p className="eyebrow text-dim mb-6">{hubContent.eyebrow[lang]}</p>
                         <img src="images/profile-square.png" alt={t('a11y', 'portrait', lang)} width="128" height="128" className="hero-frame w-28 h-28 md:w-32 md:h-32 rounded-full mx-auto mb-7 object-cover" />
-                        <h1 className="text-titulo-pagina sm:text-numero-destaque md:text-numero-destaque font-display font-bold mb-4 leading-tight">
+                        <h1 className="text-titulo-pagina font-display font-bold mb-4">
                             {hubContent.greeting[lang]} <span className="gradient-text">Pedro Teles</span>
                         </h1>
-                        <p className="text-subtitulo md:text-subtitulo mb-6 text-dim">{hubContent.title[lang]}</p>
+                        <p className="text-subtitulo mb-6 text-dim">{hubContent.title[lang]}</p>
                         <p className="text-apoio md:text-apoio text-dim mb-8 tracking-wide">{hubContent.facts[lang]}</p>
-                        <p className="text-corpo md:text-subtitulo text-dim mb-10">{hubContent.bio[lang]}</p>
+                        <p className="text-corpo text-dim mb-10">{hubContent.bio[lang]}</p>
                         <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
-                            <ExternalLink href="certificates/Curriculo Pedro Teles.pdf" lang={lang} data-goatcounter-click="cv-geral" className="btn-ghost text-apoio font-medium py-2 px-5 rounded-controle inline-flex items-center gap-2">
+                            <ExternalLink href="certificates/Curriculo Pedro Teles.pdf" lang={lang} data-goatcounter-click="cv-geral" className="btn-ghost botao inline-flex items-center gap-2">
                                 <i className="fas fa-file-arrow-down" aria-hidden="true"></i>{hubContent.genericCv[lang]}
                             </ExternalLink>
                             <SocialIcons lang={lang} />
@@ -593,7 +593,7 @@ export function Hub() {
 // ---- Case study (estudo-<slug>.html) ----------------------------
 
 const RichBody = ({ blocks }) => (
-    <div className="prose-case text-corpo md:text-subtitulo leading-relaxed">
+    <div className="prose-case text-corpo leading-relaxed">
         {blocks.map((block, i) => (typeof block === 'string'
             ? <p key={i}>{block}</p>
             : <ul key={i} className="my-4">{block.list.map((item, j) => <li key={j}>{item}</li>)}</ul>
@@ -619,8 +619,8 @@ export function CaseStudy({ slug }) {
                             <i className="fas fa-arrow-left" aria-hidden="true"></i>{caseStudyCopy.back[lang]}
                         </a>
                         <p className="eyebrow text-dim mb-4">{caseStudyCopy.eyebrow[lang]}</p>
-                        <h1 className="text-titulo-pagina sm:text-numero-destaque md:text-numero-destaque font-display font-bold mb-4 leading-tight ">{study.title}</h1>
-                        <p className="text-subtitulo md:text-subtitulo text-dim mb-8">{study.tagline[lang]}</p>
+                        <h1 className="text-titulo-pagina font-display font-bold mb-4 ">{study.title}</h1>
+                        <p className="text-subtitulo text-dim mb-8">{study.tagline[lang]}</p>
                         <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
                             {study.meta[lang].map(([k, v]) => (
                                 <div key={k}>
@@ -630,11 +630,11 @@ export function CaseStudy({ slug }) {
                             ))}
                         </dl>
                         <div className="flex flex-col sm:flex-row gap-3">
-                            <ExternalLink href={study.link} lang={lang} data-goatcounter-click={`estudo-${slug}-app`} className="btn-primary font-semibold py-3 px-6 rounded-controle inline-flex items-center justify-center gap-2">
+                            <ExternalLink href={study.link} lang={lang} data-goatcounter-click={`estudo-${slug}-app`} className="btn-primary botao botao-cta inline-flex items-center justify-center gap-2">
                                 <i className="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>{caseStudyCopy.openApp[lang]}
                             </ExternalLink>
                             {study.repo && (
-                                <ExternalLink href={study.repo} lang={lang} data-goatcounter-click={`estudo-${slug}-repo`} className="btn-ghost font-semibold py-3 px-6 rounded-controle inline-flex items-center justify-center gap-2">
+                                <ExternalLink href={study.repo} lang={lang} data-goatcounter-click={`estudo-${slug}-repo`} className="btn-ghost botao botao-cta inline-flex items-center justify-center gap-2">
                                     <i className="fab fa-github" aria-hidden="true"></i>{caseStudyCopy.repo[lang]}
                                 </ExternalLink>
                             )}
@@ -648,7 +648,7 @@ export function CaseStudy({ slug }) {
                         <ul className="grid grid-cols-2 md:grid-cols-4 gap-6">
                             {study.metrics.map(m => (
                                 <li key={m.value + m.label.pt}>
-                                    <p className="text-titulo-pagina md:text-titulo-pagina font-display font-bold gradient-text">{m.value}</p>
+                                    <p className="text-numero-chave font-display font-bold gradient-text">{m.value}</p>
                                     <p className="text-apoio text-dim mt-1">{m.label[lang]}</p>
                                 </li>
                             ))}
@@ -660,14 +660,14 @@ export function CaseStudy({ slug }) {
                     {study.sections.map((section, i) => (
                         <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} style={{ scrollMarginTop: '6rem' }}>
                             <p className="text-apoio text-dim mb-2">{String(i + 1).padStart(2, '0')}</p>
-                            <h2 id={`${section.id}-title`} className="text-titulo md:text-titulo-pagina font-display font-bold mb-6">{section.title[lang]}</h2>
+                            <h2 id={`${section.id}-title`} className="text-titulo font-display font-bold mb-6">{section.title[lang]}</h2>
                             {section.body && <RichBody blocks={section.body[lang]} />}
                             {section.decisions && (
                                 <ol className="space-y-4">
                                     {section.decisions.map((d, j) => (
                                         <li key={j} className="card card-static rounded-card p-6">
                                             <p className="rotulo-mono mb-2" style={{ color: 'var(--primaria-forte)' }}>{caseStudyCopy.decision[lang].toUpperCase()} {j + 1}</p>
-                                            <h3 className="text-subtitulo font-semibold mb-2" style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}>{d.what[lang]}</h3>
+                                            <h3 className="text-chamada font-semibold mb-2" style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}>{d.what[lang]}</h3>
                                             <p className="text-dim leading-relaxed"><span className="sr-only">{caseStudyCopy.why[lang]}: </span>{d.why[lang]}</p>
                                         </li>
                                     ))}
