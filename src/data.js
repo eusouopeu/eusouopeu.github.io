@@ -85,7 +85,7 @@ export const portfolioData = {
             title_en: "Comparative Banking Performance Analysis – Sicoob, BB & Itaú",
             description_pt: "Análise de indicadores (ROE, ROA, inadimplência, entre outros) de três instituições com modelos de propriedade distintos, feita a partir de demonstrações financeiras, relatórios de RI e dados da CVM.",
             description_en: "Analysis of indicators (ROE, ROA, default rate, and others) across three institutions with distinct ownership models, built from financial statements, investor-relations reports, and CVM data.",
-            link: "https://eusouopeu.github.io/dash-bancos/",
+            link: "https://eusouopeu.github.io/dashboards/bancos/",
             areas: ['financas'],
         },
         {
@@ -94,7 +94,7 @@ export const portfolioData = {
             title_en: "Economic-Financial Feasibility Study – Self-Service Laundromat",
             description_pt: "Responsável pelas premissas de investimento e financiamento (ativos fixos, capital de giro, estrutura de capital) e pela modelagem financeira do projeto – fluxo de caixa livre, taxa de desconto (TMA) e métricas de viabilidade (Payback, VPL, TIR).",
             description_en: "Responsible for the investment and financing assumptions (fixed assets, working capital, capital structure) and for the project's financial modeling — free cash flow, discount rate (MARR), and viability metrics (Payback, NPV, IRR).",
-            link: "https://eusouopeu.github.io/dash-lavanderia/",
+            link: "https://eusouopeu.github.io/dashboards/lavanderia/",
             areas: ['financas'],
         },
         {
@@ -103,7 +103,7 @@ export const portfolioData = {
             title_en: "Operational Indicators Dashboard – BRF, Copacol & C.Vale",
             description_pt: "Desenvolvimento de dashboard interativo com dados públicos para comparar, no setor agroindustrial, o modelo de empresa privada (BRF) e o de cooperativas (Copacol e C.Vale). Análise de eficiência operacional, capital de giro, rentabilidade e alavancagem.",
             description_en: "Built an interactive dashboard with public data comparing the private-company model (BRF) to the cooperative model (Copacol and C.Vale) in the agribusiness sector — analyzing operational efficiency, working capital, profitability, and leverage.",
-            link: "https://eusouopeu.github.io/dash-agro/",
+            link: "https://eusouopeu.github.io/dashboards/agro/",
             areas: ['operacoes', 'growth'],
             overrides: {
                 growth: {
